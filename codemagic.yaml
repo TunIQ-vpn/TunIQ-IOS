@@ -1,6 +1,6 @@
 workflows:
   tuniq-ios:
-    name: TUNIQ iOS Build
+    name: TUNIQ iOS Device Build
     max_build_duration: 60
     instance_type: mac_mini_m2
 
@@ -8,20 +8,17 @@ workflows:
       xcode: latest
 
     scripts:
-      - name: Check Xcode project
-        script: xcodebuild -list -project TUNIQ.xcodeproj
-
-      - name: Build TUNIQ for iOS Simulator
+      - name: Build TUNIQ for iPhone
         script: |
           xcodebuild \
             -project TUNIQ.xcodeproj \
             -scheme TUNIQ \
-            -sdk iphonesimulator \
+            -sdk iphoneos \
             -configuration Debug \
+            -destination 'generic/platform=iOS' \
             -derivedDataPath build/DerivedData \
             CODE_SIGNING_ALLOWED=NO \
             build
 
     artifacts:
-      - build/DerivedData/Build/Products/Debug-iphonesimulator/*.app
-      - /tmp/xcodebuild_logs/*.log
+      - build/DerivedData/Build/Products/Debug-iphoneos/*.app
